@@ -1,11 +1,11 @@
-> corn_soy_test_trait$uomcode[corn_soy_test_trait$uomcode == "KG_PER_HL"] <- "Kilograms/Hectoliter"
-
-> corn_soy_test_unit <- merge(corn_soy_test_trait, unit_dt, by.x=c("region","crops","uomcode"), by.y=c("region","crop","unit_old") )
-
-> print(unique(corn_soy_test_unit$crops))
-[1] "Corn"
+corn_soy_test_trait[corn_soy_test_trait$uomcode == "DATE", ]
 
 
 
+
+
+filtered_trait <- corn_soy_test_trait[corn_soy_test_trait$uomcode != "DATE", ]
+corn_soy_test_unit_2 <- merge(filtered_trait, unit_dt, by.x=c("region","crops","uomcode"), by.y=c("region","crop","unit_old"))
+print(unique(corn_soy_test_unit_2$crops))
 
 
