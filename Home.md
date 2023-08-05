@@ -1,4 +1,2 @@
-unique(entry_dt_trait_0$crops)
-[1] "Wheat"      "Cotton"     "OSR-Canola" "Corn"       "Soybeans"  
-> unique(entry_dt_trait_1$crops)
-[1] "Cotton"     "OSR-Canola" "Wheat"   
+sum(entry_dt_trait_0$crops == "Corn" & !(entry_dt_trait_0$region %in% unit_dt$region) & !(entry_dt_trait_0$uomcode %in% unit_dt$unit_old))
+sum(entry_dt_trait_0$crops == "Soybeans" & !(entry_dt_trait_0$region %in% unit_dt$region) & !(entry_dt_trait_0$uomcode %in% unit_dt$unit_old))
