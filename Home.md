@@ -1,11 +1,17 @@
-sum(entry_dt_trait_0$crops == "Corn" & !(entry_dt_trait_0$region %in% unit_dt$region) & !(entry_dt_trait_0$uomcode %in% unit_dt$unit_old))
-sum(entry_dt_trait_0$crops == "Soybeans" & !(entry_dt_trait_0$region %in% unit_dt$region) & !(entry_dt_trait_0$uomcode %in% unit_dt$unit_old))
+merge_test_trait <- merge(entry_dt_trait_0,
+                          trait_dt,
+                          by.x=c("crops","questioncode"),
+                          by.y=c("crop","questioncode")
+                          )
+print(unique(merge_test_trait$crops))
 
-unique(unit_dt$crop)
-[1] "Corn"       "Soybeans"   "Wheat"      "OSR-Canola" "Cotton"    
-> unique(trait_dt$crop)
-[1] "Cotton"     "Wheat"      "OSR-Canola" "Soybeans"   "Corn"      
-> sum(entry_dt_trait_0$crops == "Corn" & !(entry_dt_trait_0$region %in% unit_dt$region) & !(entry_dt_trait_0$uomcode %in% unit_dt$unit_old))
-[1] 0
-> sum(entry_dt_trait_0$crops == "Soybeans" & !(entry_dt_trait_0$region %in% unit_dt$region) & !(entry_dt_trait_0$uomcode %in% unit_dt$unit_old))
-[1] 0
+
+merge_test_unit <- merge(merge_test_trait,
+                         unit_dt,
+                         by.x=c("region","crops","uomcode"),
+                         by.y=c("region","crop","unit_old")
+                         )
+print(unique(merge_test_unit$crops))
+
+sum(is.na(merge_test_trait$value))
+sum(is.na(merge_test_unit$value))
