@@ -196,14 +196,14 @@ data.table(
 
 ),
 data.table(
-  crop=c('Wheat','Wheat','Wheat'),
+  crop=c('Corn'),
   # questioncode=c('MST_SA','TWT_SA','GYLD_SA')
-  questioncode=c('MST','TWT_BE','GYLD_BE')
+  questioncode=c('PLTDT')
 ),
 data.table(
-  crop=c('Wheat','Wheat','Wheat'),
+  crop=c('Soybeans'),
   # questioncode=c('MST_SA','TWT_SA','GYLD_SA')
-  questioncode=c('MST','TWT_BE','GYLD_BE')
+  questioncode=c('PLTDT')
 )
 )
 
