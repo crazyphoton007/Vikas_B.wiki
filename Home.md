@@ -1,2 +1,18 @@
-Error in vecseq(f__, len__, if (allow.cartesian || notjoin || !anyDuplicated(f__,  : 
-  Join results in 9214901 rows; more than 5499659 = nrow(x)+nrow(i). Check for duplicate key values in i each of which join to the same group in x over and over again. If that's ok, try by=.EACHI to run j for each group to avoid the large allocation. If you are sure you wish to proceed, rerun with allow.cartesian=TRUE. Otherwise, please search for this error message in the FAQ, Wiki, Stack Overflow and data.table issue tracker for advice.
+unique(entry_dt_trait_0$crops)
+unique(trait_dt$crop)
+
+
+first_merge <- merge(entry_dt_trait_0, trait_dt, 
+                     by.x=c("crops","questioncode"), 
+                     by.y=c("crop","questioncode"))
+unique(first_merge$crops)
+
+
+second_merge <- merge(first_merge, unit_dt, 
+                      by.x=c("region","crops","uomcode"), 
+                      by.y=c("region","crop","unit_old"))
+unique(second_merge$crops)
+
+
+unique(first_merge[first_merge$crops %in% c('soyabeans', 'corn'), ]$uomcode)
+unique(unit_dt[unit_dt$crop %in% c('soyabeans', 'corn'), ]$unit_old)
