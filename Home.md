@@ -1,3 +1,14 @@
+runApp()
+Warning in FUN(X[[i]], ...) :
+  Failed to infer source for package 'RCurl'; using latest available version on CRAN instead
+Warning: Unable to package DESCRIPTION files: Couldn't find DESCRIPTION file for RCurl
+Error: 
+* Content depends on package "RCurl" but it is not installed. Please resolve before continuing.
+
+
+
+
+
 unique(entry_dt_trait_0$crops)
 unique(trait_dt$crop)
 
