@@ -1,3 +1,39 @@
+
+
+
+
+
+remove.packages("RCurl")
+install.packages("RCurl")
+
+sudo apt-get update
+sudo apt-get install libcurl4-openssl-dev
+
+brew install curl
+
+
+install.packages("RCurl")
+
+install.packages("RCurl", lib = .libPaths()[1])
+
+install.packages("RCurl", type="source")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 runApp()
 Warning in FUN(X[[i]], ...) :
   Failed to infer source for package 'RCurl'; using latest available version on CRAN instead
