@@ -257,11 +257,14 @@ ui <- fluidPage(title="Prod_Perf",
                                      uiOutput("downloadData") #,
                                      # downloadButton("download_csv", "Download CSV")
                             ),
+                            
+                    
                             # tabPanel("Explore_Product",
                             #          DT::dataTableOutput('z') #,
                             #          # downloadButton("download_pdf", "Generate PDF")
                             # )
                             tabPanel("Usage_Log",
+                                     textInput("search_input", "Search CROP",""),
                                      DT::dataTableOutput("usage_log")
                             ),
                             tabPanel("Help", 
@@ -305,12 +308,29 @@ server <- function(input, output, session) {
         }
         print(paste('HERE:',uid))
         uid
+        
+    ###############Vikas###############
+    reactive_data <- reactive({
+      # Read and process the data as you currently do
+      log_df <- fread(paste0(app_dir,'/',log_file), colClasses='character', na.strings = c('', NA, 'NA'))
+      # ... rest of your data processing ...
+          
+      # Now, filter based on the search input if it's not empty
+      if (input$search_input != "") {
+        log_df <- log_df %>%
+          dplyr::filter(stringr::str_detect(CROP, regex(input$search_input, ignore_case = TRUE))
+          
+                        )}
+          
+          log_df
+       
+        
+        
     })
-    
-    
-    
-
-    
+    output$usage_log <- renderDataTable({
+      reactive_data()
+    })
+    ##########################
     
     # show the rows of the column REGION, could be expanded to include other columns for finer control if needed
     allowedToView_df <- reactive({
@@ -733,8 +753,6 @@ server <- function(input, output, session) {
     )
     
     
-    
 }
-
 
 shinyApp(ui, server)
