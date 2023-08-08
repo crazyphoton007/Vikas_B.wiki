@@ -1,9 +1,3 @@
-# install.packages("aws.s3", repos = "https://cran.rstudio.com" )
-# install.packages("here", repos = "https://cran.rstudio.com")
-# install.packages("ellipsis")
-# install.packages("httr")
-# install.packages("rsconnect")
-# install.packages("reactable")
 
 library(ellipsis)
 library(rsconnect)
