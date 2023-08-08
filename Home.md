@@ -1,4 +1,14 @@
 
+
+Error in parse(file, keep.source = FALSE, srcfile = src, encoding = enc) : 
+  /mnt/app.R:760:1: unexpected symbol
+759: 
+760: shinyApp
+     ^
+Error in sourceUTF8(fullpath, envir = new.env(parent = sharedEnv)) : 
+  Error sourcing /mnt/app.R
+
+
 library(ellipsis)
 library(rsconnect)
 library(httr)
