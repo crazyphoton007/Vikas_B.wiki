@@ -45,7 +45,7 @@
     "this_date = datetime.today().strftime(\"%b_%d_%Y\")\n",
     "emails_list_response = s3.get_object(\n",
     "    Bucket = \"bay-breeding-np-nadit-635590664227\",\n",
-    "    Key = \"projects/nabd/commercial_report/corn/inputfiles/commercial_2022/emails_list_2022.csv\"\n",
+    "    Key = \"projects/nabd/commercial_report/corn/inputfiles/commercial_2023/emails_list_2023.csv\"\n",
     ")\n",
     "emails = pd.read_csv(emails_list_response['Body'])\n",
     "emails_list = list(emails.Daily_Emails.dropna())"
@@ -59,7 +59,7 @@
    "source": [
     "html_message = \"<body><p style='font-size:20px;''>All, <br> \\\n",
     "    <br> \\\n",
-    "    Attached is the 2022 NA Corn commercial product performance daily summary. \\\n",
+    "    Attached is the 2023 NA Corn commercial product performance daily summary. \\\n",
     "    The report provides a balanced measure of how Bayer commercial germplasm (launched products and new deploys)\\\n",
     "    performs relative to Pioneer commercial germplasm in the Breeding PCM4 and CM trials looking at like vs like trait packages \\\n",
     "    (Above Ground, Above and Below Ground). The report is 'live' and runs every day with whatever data has been harvested to that point.<br>\\\n",
@@ -80,8 +80,8 @@
    "source": [
     "objects = s3.list_objects_v2(\n",
     "    Bucket = \"bay-breeding-np-nadit-635590664227\",\n",
-    "    Prefix = \"projects/nabd/commercial_report/corn/outputfiles/breeding_2022/\",\n",
-    "    StartAfter = \"projects/nabd/commercial_report/corn/outputfiles/breeding_2022/\"\n",
+    "    Prefix = \"projects/nabd/commercial_report/corn/outputfiles/breeding_2023/\",\n",
+    "    StartAfter = \"projects/nabd/commercial_report/corn/outputfiles/breeding_2023/\"\n",
     ")['Contents']"
    ]
   },
