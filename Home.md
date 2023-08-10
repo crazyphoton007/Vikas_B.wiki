@@ -1,5 +1,4 @@
-packageVersion("htmltools")
-[1] ‘0.5.5’
-> library("reactable")
-Error: package or namespace load failed for ‘reactable’ in loadNamespace(i, c(lib.loc, .libPaths()), versionCheck = vI[[i]]):
- namespace ‘htmltools’ 0.5.1.1 is already loaded, but >= 0.5.2 is required
+get.plot.data <- data.table(DBI::dbGetQuery(con, get.plot.data.query))
+write.csv(get.plot.data, 'NA_Soy_P3_P4_Plot_Yield_2022_CSW.csv', row.names =FALSE)
+###########################################################################################################
+plot.df <- fread("NA_Soy_P3_P4_Plot_Yield_2022_CSW.csv")
