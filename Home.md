@@ -1,6 +1,6 @@
 Start with Gratitude:
 
-"Thank you for taking the time to meet with me today. I truly appreciate the opportunity to be a part of this team and have learned a lot in the past month."
+"Thank you for taking the time. I truly appreciate the opportunity to be a part of this team and have learned a lot in the past month."
 Share Accomplishments:
 
 "Over the past month, I was able to collaborate with the design team on the XYZ project, which I believe helped us meet our deadline a week in advance. I also initiated a process adjustment in ABC task, which has so far shown a 15% efficiency increase."
