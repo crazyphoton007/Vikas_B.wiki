@@ -1,1 +1,1 @@
-qa
+grid.arrange(RM_plot(df.rm.d.p)+y,RM_plot(df.rm.previous.d.p)+y.previous, SReg_plot(df.reg.d.p), Age_plot(df.age.d.p), yr01_plot(df.yr01.d.p) + theme(plot.title = element_text(size = 15, face = "bold")), ncol = 3, nrow=2)
