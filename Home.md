@@ -1,11 +1,5 @@
-from google.cloud import bigquery
-
-client = bigquery.Client()
-table_id = 'bcs-breeding-nam-data-team.tmp_dataset1.na_corn_p4_cm_by_field_h2h_daily'
-
-job = client.load_table_from_dataframe(h2h.match.df.final2, table_id)
-job.result()  # Wait for the job to finish
-
-if job.errors:
-    for error in job.errors:
-        print(error)
+sum(is.na(h2h.match.df.final2))
+[1] 374
+> h2h.match.df.final2[is.na(h2h.match.df.final2)]
+Error in `[.data.table`(h2h.match.df.final2, is.na(h2h.match.df.final2)) : 
+  i is invalid type (matrix). Perhaps in future a 2 column matrix could return a list of elements of DT (in the spirit of A[B] in FAQ 2.14). Please report to data.table issue tracker if you'd like this, or add your comments to FR #657.
