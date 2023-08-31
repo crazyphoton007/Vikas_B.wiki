@@ -1,7 +1,7 @@
-sum(is.na(h2h.match.df.final2))
-[1] 374
-> h2h.match.df.final2[is.na(h2h.match.df.final2)]
-Error in `[.data.table`(h2h.match.df.final2, is.na(h2h.match.df.final2)) : 
-  i is invalid type (matrix). Perhaps in future a 2 column matrix could return a list of elements of DT (in the spirit of A[B] in FAQ 2.14). Please report to data.table issue tracker if you'd like this, or add your comments to FR #657.
+> bq_table_create('bcs-breeding-nam-data-team.na_team1.na_corn_p4_cm_by_field_h2h_daily', fields = h2h.match.df.final2)
+Error: Access Denied: Dataset bcs-breeding-nam-data-team:na_team1: Permission bigquery.tables.create denied on dataset bcs-breeding-nam-data-team:na_team1 (or it may not exist). [accessDenied]
 
-any(apply(h2h.match.df.final2, 2, function(col) any(grepl("&", col))))
+
+> bq_table_create('bcs-breeding-nam-data-team.tmp_dataset1.test', fields = h2h.match.df.final2)
+<bq_table> bcs-breeding-nam-data-team.tmp_dataset1.test
+
