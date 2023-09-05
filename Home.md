@@ -1,1 +1,1 @@
-a
+•	You can check in CSW data warehouse that “test_table” is created under name test_folder and data is uploaded in this table
