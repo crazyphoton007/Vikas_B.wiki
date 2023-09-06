@@ -73,4 +73,23 @@ Exception: More or less than 1 pdf is available
 https://spotfire-app.monsanto.com/spotfire/wp/OpenAnalysis?file=3c03ff79-541d-49a7-9966-8d409d26af28
 
 
-
+html_message = """
+<body>
+    <p style='font-size:20px;'>
+        All, <br> 
+        <br> 
+        Attached is the 2023 NA Corn commercial product performance daily summary. 
+        The report provides a balanced measure of how Bayer commercial germplasm (launched products and new deploys)
+        performs relative to Pioneer commercial germplasm in the Breeding PCM4 and CM trials looking at like vs like trait packages 
+        (Above Ground, Above and Below Ground). The report is 'live' and runs every day with whatever data has been harvested to that point.<br>
+        <br>
+        The Head to Head data and detail version of the summaries can be found in the 
+        <a href='https://spotfire-app.monsanto.com/spotfire/wp/OpenAnalysis?file=3c03ff79-541d-49a7-9966-8d409d26af28'>Spotfire Link</a>. <br>
+        <br> 
+        If you have any question on the report, please directly contact <a href='mailto:zhi.yin@bayer.com'>Zhi Yin</a> 
+        <br> 
+        Best Regards, <br> 
+        NA Breeding Data and Insights Team 
+    </p>
+</body>
+"""
