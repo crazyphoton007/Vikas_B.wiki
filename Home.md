@@ -70,3 +70,7 @@ Exception                                 Traceback (most recent call last)
 Exception: More or less than 1 pdf is available
 
 
+https://spotfire-app.monsanto.com/spotfire/wp/OpenAnalysis?file=3c03ff79-541d-49a7-9966-8d409d26af28
+
+
+
