@@ -1,43 +1,32 @@
-server <- function(input, output) {
-  
-  setwd("/mnt/Myproject")
-  
-  observeEvent(input$btnAdd, {
-    # Logic for Git Add
-    gitAddOutput <- system(paste0("git add ", input$file_selector), intern = TRUE)
-    
-    if ("error" %in% tolower(gitAddOutput)) {
-      output$operationFeedback <- renderText(paste("Error adding file:", gitAddOutput))
-    } else {
-      output$operationFeedback <- renderText(paste(input$file_selector, "added to staging."))
-    }
-  })
-  
-  observeEvent(input$btnCommit, {
-    # Logic for Git Commit
-    if (nchar(input$commitMessage) > 0) {
-      gitCommitOutput <- system(paste0("git commit -m '", input$commitMessage, "'"), intern = TRUE)
-      
-      if ("nothing to commit, working tree clean" %in% gitCommitOutput) {
-        output$operationFeedback <- renderText("Nothing to commit. Your working tree is clean.")
-      } else if ("error" %in% tolower(gitCommitOutput)) {
-        output$operationFeedback <- renderText(paste("Error during commit:", gitCommitOutput))
-      } else {
-        output$operationFeedback <- renderText("Commit successful!")
-      }
-    } else {
-      output$operationFeedback <- renderText("Please provide a commit message.")
-    }
-  })
-  
-  observeEvent(input$btnPush, {
-    # Logic for Git Push
-    gitPushOutput <- system("git push origin main", intern = TRUE)
-    
-    if ("error" %in% tolower(gitPushOutput)) {
-      output$operationFeedback <- renderText(paste("Error pushing to repository:", gitPushOutput))
-    } else {
-      output$operationFeedback <- renderText("Pushed to repository!")
-    }
-  })
-}
+name: Deploy RShiny App to RStudio Connect
+
+on:
+  push:
+    branches:
+      - master
+
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Setup R
+      uses: r-lib/actions/setup-r@v1
+
+    - name: Install dependencies
+      run: |
+        Rscript -e 'install.packages("rsconnect", repos = "https://cloud.r-project.org/")'
+
+    - name: Deploy to RStudio Connect
+      run: |
+        Rscript -e '
+          library(rsconnect);
+          rsconnect::setAccountInfo(name="<YOUR_NAME>", token="<YOUR_API_TOKEN>", secret="<YOUR_API_SECRET>");
+          rsconnect::deployApp(appDir = ".", appName = "<YOUR_APP_NAME>", account = "<YOUR_NAME>");
+        '
+      env:
+        YOUR_API_TOKEN: ${{ secrets.YOUR_API_TOKEN }}
+        YOUR_API_SECRET: ${{ secrets.YOUR_API_SECRET }}
