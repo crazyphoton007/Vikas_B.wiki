@@ -1,10 +1,43 @@
-Listening on http://127.0.0.1:7050
-git: 'addtest.R' is not a git command. See 'git --help'.
-Warning in system(paste0("git add", input$file_selector), intern = TRUE) :
-  running command 'git addtest.R' had status 1
-Warning in system(paste0("git commit -m '", input$commitMessage, "'"), intern = TRUE) :
-  running command 'git commit -m ''' had status 1
-error: src refspec master does not match any.
-error: failed to push some refs to 'git@github.com:vikas-bayer/Myproject.git'
-Warning in system("git push origin master", intern = TRUE) :
-  running command 'git push origin master' had status 1
+server <- function(input, output) {
+  
+  setwd("/mnt/Myproject")
+  
+  observeEvent(input$btnAdd, {
+    # Logic for Git Add
+    gitAddOutput <- system(paste0("git add ", input$file_selector), intern = TRUE)
+    
+    if ("error" %in% tolower(gitAddOutput)) {
+      output$operationFeedback <- renderText(paste("Error adding file:", gitAddOutput))
+    } else {
+      output$operationFeedback <- renderText(paste(input$file_selector, "added to staging."))
+    }
+  })
+  
+  observeEvent(input$btnCommit, {
+    # Logic for Git Commit
+    if (nchar(input$commitMessage) > 0) {
+      gitCommitOutput <- system(paste0("git commit -m '", input$commitMessage, "'"), intern = TRUE)
+      
+      if ("nothing to commit, working tree clean" %in% gitCommitOutput) {
+        output$operationFeedback <- renderText("Nothing to commit. Your working tree is clean.")
+      } else if ("error" %in% tolower(gitCommitOutput)) {
+        output$operationFeedback <- renderText(paste("Error during commit:", gitCommitOutput))
+      } else {
+        output$operationFeedback <- renderText("Commit successful!")
+      }
+    } else {
+      output$operationFeedback <- renderText("Please provide a commit message.")
+    }
+  })
+  
+  observeEvent(input$btnPush, {
+    # Logic for Git Push
+    gitPushOutput <- system("git push origin main", intern = TRUE)
+    
+    if ("error" %in% tolower(gitPushOutput)) {
+      output$operationFeedback <- renderText(paste("Error pushing to repository:", gitPushOutput))
+    } else {
+      output$operationFeedback <- renderText("Pushed to repository!")
+    }
+  })
+}
