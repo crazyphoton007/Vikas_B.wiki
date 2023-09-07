@@ -1,3 +1,64 @@
-ubuntu@run-64fa10f64269451669740504-kvbpl:/mnt$ apt-get install xclip
-E: Could not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)
-E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), are you root?
+library(shiny)
+
+ui <- fluidPage(
+  titlePanel("GitOps via RShiny in Domino"),
+  
+  sidebarLayout(
+    sidebarPanel(
+      fileInput("fileSelect", "Choose R Script", 
+                accept = c(
+                  "text/r", 
+                  "text/plain", 
+                  ".R")),
+      textInput("commitMessage", "Commit Message", ""),
+      actionButton("btnAdd", "Add"),
+      actionButton("btnCommit", "Commit"),
+      actionButton("btnPush", "Push")
+    ),
+    mainPanel(
+      textOutput("operationFeedback")
+    )
+  )
+)
+
+
+server <- function(input, output) {
+  
+  observeEvent(input$btnAdd, {
+    # Logic for Git Add
+    gitAddOutput <- system("git add <path-to-file>", intern = TRUE) # Replace <path-to-file> with actual path
+    if ("error" %in% tolower(gitAddOutput)) {
+      output$operationFeedback <- renderText("Error adding files! Check if the paths are correct.")
+    } else {
+      output$operationFeedback <- renderText("Files added successfully!")
+    }
+  })
+  
+  observeEvent(input$btnCommit, {
+    # Logic for Git Commit
+    gitCommitOutput <- system(paste0("git commit -m '", input$commitMessage, "'"), intern = TRUE)
+    if ("nothing to commit, working tree clean" %in% gitCommitOutput) {
+      output$operationFeedback <- renderText("Nothing to commit. Your working tree is clean.")
+    } else if ("error" %in% tolower(gitCommitOutput)) {
+      output$operationFeedback <- renderText("Error during commit!")
+    } else {
+      output$operationFeedback <- renderText("Commit successful!")
+    }
+  })
+  
+  observeEvent(input$btnPush, {
+    # Check if local repo is behind the remote
+    gitStatusOutput <- system("git status", intern = TRUE)
+    if ("Your branch is behind" %in% gitStatusOutput) {
+      output$operationFeedback <- renderText("Error pushing! Your branch is behind the remote. Pull changes first.")
+    } else {
+      # Logic for Git Push
+      gitPushOutput <- system("git push origin master", intern = TRUE) # Pushes to the master branch by default
+      if ("error" %in% tolower(gitPushOutput)) {
+        output$operationFeedback <- renderText("Error pushing to repository!")
+      } else {
+        output$operationFeedback <- renderText("Pushed to repository!")
+      }
+    }
+  })
+}
