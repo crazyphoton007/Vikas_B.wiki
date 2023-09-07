@@ -19,24 +19,46 @@ ui <- fluidPage(
   )
 )
 server <- function(input, output) {
-  observeEvent(input$git_action, {
-    # Use the filepath from selectInput directly
-    file_path <- input$file_selector
-    
-    # Add file to git
-    system(paste0("git add ", file_path))
-    
-    # Commit with user message
-    system(paste0("git commit -m '", input$commit_message, "'"))
-    
-    # Push to remote (assuming you're pushing to the 'main' branch)
-    result <- system("git push origin main", intern = TRUE)
-    
-    output$git_result <- renderText({
-      result
-    })
+  
+  setwd("/mnt/Myproject")
+  
+  observeEvent(input$btnAdd, {
+    # Logic for Git Add
+    gitAddOutput <- system("git add <path-to-file>", intern = TRUE) # Replace <path-to-file> with actual path
+    if ("error" %in% tolower(gitAddOutput)) {
+      output$operationFeedback <- renderText("Error adding files! Check if the paths are correct.")
+    } else {
+      output$operationFeedback <- renderText("Files added successfully!")
+    }
+  })
+  
+  observeEvent(input$btnCommit, {
+    # Logic for Git Commit
+    gitCommitOutput <- system(paste0("git commit -m '", input$commitMessage, "'"), intern = TRUE)
+    if ("nothing to commit, working tree clean" %in% gitCommitOutput) {
+      output$operationFeedback <- renderText("Nothing to commit. Your working tree is clean.")
+    } else if ("error" %in% tolower(gitCommitOutput)) {
+      output$operationFeedback <- renderText("Error during commit!")
+    } else {
+      output$operationFeedback <- renderText("Commit successful!")
+    }
+  })
+  
+  observeEvent(input$btnPush, {
+    # Check if local repo is behind the remote
+    gitStatusOutput <- system("git status", intern = TRUE)
+    if ("Your branch is behind" %in% gitStatusOutput) {
+      output$operationFeedback <- renderText("Error pushing! Your branch is behind the remote. Pull changes first.")
+    } else {
+      # Logic for Git Push
+      gitPushOutput <- system("git push origin master", intern = TRUE) # Pushes to the master branch by default
+      if ("error" %in% tolower(gitPushOutput)) {
+        output$operationFeedback <- renderText("Error pushing to repository!")
+      } else {
+        output$operationFeedback <- renderText("Pushed to repository!")
+      }
+    }
   })
 }
 
 shinyApp(ui = ui, server = server)
-}
