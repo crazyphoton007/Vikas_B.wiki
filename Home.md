@@ -1,31 +1,43 @@
-name: Deploy RShiny App
+name: Deploy RShiny App to rsconnect
 
 on:
   push:
-    branches:
-      - main
+    paths-ignore:
+      - 'README.md' # This ensures the workflow does not run when only README.md is changed. 
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    if: "! contains(github.event.head_commit.modified, 'README.md')" # Don't run the job if only README.md was modified
 
     steps:
-    - name: Check out repository code
+    - name: Checkout code
       uses: actions/checkout@v2
 
-    - name: Set up R environment
+    - name: Set up R
       uses: r-lib/actions/setup-r@v2
       with:
-        r-version: '4.0.3' 
+        r-version: '4.0.3' # Update this if you want to use a different version.
 
-    - name: Install system dependencies
+    # Cache R packages
+    - name: Cache R packages
+      uses: actions/cache@v2
+      with:
+        path: ${{ env.R_LIBS_USER }}
+        key: r-${{ hashFiles('DESCRIPTION') }}
+        restore-keys: r-
+
+    - name: Install essential and required dependencies
       run: |
-        sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libsodium-dev
+        packages <- c("remotes", "rsconnect")
+        new.packages <- packages[!(packages %in% installed.packages()[,"Package"])]
+        if(length(new.packages)) install.packages(new.packages, Ncpus = 2)
 
-    - name: Install R packages
-      run: Rscript -e "install.packages(c('remotes', 'rsconnect', 'ellipsis', 'httr', 'here', 'tidyverse', 'rlang', 'stringr', 'dplyr', 'tidyr', 'data.table', 'reactable', 'aws.s3', 'shiny', 'DT'), dependencies = TRUE)"
-
-    - name: Deploy to RStudio Connect
+    - name: Deploy to rsconnect
       env:
-        GITHUBCONNECT: ${{ secrets.GITHUBCONNECT }}
+        GITHUBCONNECT_TOKEN: ${{ secrets.GITHUBCONNECT_TOKEN }}
+        GITHUBCONNECT_SECRET: ${{ secrets.GITHUBCONNECT_SECRET }}
+        AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        AWS_DEFAULT_REGION: 'us-east-1' # or whatever your default region is
       run: Rscript .github/scripts/deploy.R
