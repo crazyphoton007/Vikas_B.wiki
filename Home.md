@@ -15,6 +15,9 @@ jobs:
       with:
         r-version: '4.0.3' # Based on the version you specified earlier
 
+    - name: Install system dependencies
+      run: sudo apt-get install -y libcurl4-openssl-dev
+
     - name: Install dependencies
       run: |
         Rscript -e "install.packages('remotes', dependencies = NA)"
