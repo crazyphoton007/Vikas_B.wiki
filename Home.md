@@ -1,42 +1,32 @@
 name: Deploy RShiny App to rsconnect
 
-on:
-  push:
-    paths-ignore:
-      - 'README.md' # This ensures the workflow does not run when only README.md is changed. 
+on: push
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: "! contains(github.event.head_commit.modified, 'README.md')" # Don't run the job if only README.md was modified
 
     steps:
-    - name: Checkout code
+    - name: Checkout repo
       uses: actions/checkout@v2
 
     - name: Set up R
       uses: r-lib/actions/setup-r@v2
       with:
-        r-version: '4.0.3' # Update this if you want to use a different version.
+        r-version: '4.0.3' # Based on the version you specified earlier
 
-    # Cache R packages
-    - name: Cache R packages
-      uses: actions/cache@v2
-      with:
-        path: ${{ env.R_LIBS_USER }}
-        key: r-${{ hashFiles('DESCRIPTION') }}
-        restore-keys: r-
-
-    - name: Install essential and required dependencies
+    - name: Install dependencies
       run: |
-        packages <- c("remotes", "rsconnect")
-        new.packages <- packages[!(packages %in% installed.packages()[,"Package"])]
-        if(length(new.packages)) install.packages(new.packages, Ncpus = 2)
+        install.packages("remotes")
+        remotes::install_deps(dependencies = TRUE)
+        
+    - name: Install additional R packages
+      run: |
+        install.packages(c("rsconnect", "ellipsis", "httr", "here", "tidyverse", "rlang", "stringr", "dplyr", "tidyr", "data.table", "reactable", "aws.s3", "shiny", "DT"), dependencies = TRUE)
 
     - name: Deploy to rsconnect
       env:
-        GITHUBCONNECT_TOKEN: ${{ secrets.GITHUBCONNECT_TOKEN }}
-        GITHUBCONNECT_SECRET: ${{ secrets.GITHUBCONNECT_SECRET }}
+        GITHUBCONNECT_API_KEY: ${{ secrets.GITHUBCONNECT_API_KEY }}
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         AWS_DEFAULT_REGION: 'us-east-1' # or whatever your default region is
