@@ -1,4 +1,5 @@
-    - name: Install R packages
-      run: |
-        Rscript -e "install.packages('remotes')"
-        Rscript -e "remotes::install_cran('rsconnect')"
+Run Rscript -e "print(.libPaths())"
+[1] "/home/runner/work/_temp/Library" "/opt/R/4.3.1/lib/R/library"   
+
+
+
