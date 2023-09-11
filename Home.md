@@ -1,10 +1,20 @@
+library(ellipsis)
+library(rsconnect)
+library(httr)
+options(rlib_downstream_check = FALSE)
+rsconnect::writeManifest()
 
-The downloaded source packages are in
-	‘/tmp/RtmprRVvax/downloaded_packages’
-Error: Error in read.dcf(path) : cannot open the connection
-Calls: <Anonymous> ... load_pkg_description -> read_dcf -> colnames -> is.data.frame -> read.dcf
-In addition: Warning message:
-In read.dcf(path) :
-  cannot open compressed file '/home/runner/work/CFP_4.6.X/CFP_4.6.X/DESCRIPTION', probable reason 'No such file or directory'
-Execution halted
-Error: Process completed with exit code 1.
+library(here)
+library(tidyverse) 
+library(rlang)
+library(stringr)
+library(dplyr)
+library(tidyr)
+library(data.table)
+
+# install.packages("reactable", repos = "https://cran.rstudio.com" )
+library(reactable)
+library(aws.s3)
+
+library(shiny)
+library(DT)
