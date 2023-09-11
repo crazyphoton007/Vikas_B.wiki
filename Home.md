@@ -1,28 +1,13 @@
-name: Deploy to RStudio Connect
+ubuntu@run-64ff71e71496e91bddcd518b-rjdq2:/mnt/CFP_4.6.X$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
 
-on:
-  push:
-    branches:
-      - main
+nothing to commit, working tree clean
+ubuntu@run-64ff71e71496e91bddcd518b-rjdq2:/mnt/CFP_4.6.X$ git push origin main
+git@github.com: Permission denied (publickey).
+fatal: Could not read from remote repository.
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-
-    steps:
-    - name: Checkout code
-      uses: actions/checkout@v2
-
-    - name: Setup R
-      uses: r-lib/actions/setup-r@v2
-      
-    - name: Install system dependencies
-      run: sudo apt-get install -y libsodium-dev
-
-    - name: Install R packages
-      run: Rscript -e "install.packages('rsconnect')"
-
-    - name: Deploy to RStudio Connect
-      run: Rscript .github/scripts/deploy.R
-      env:
-        RSCONNECT_API: ${{ secrets.GITHUBCONNECT }}
+Please make sure you have the correct access rights
+and the repository exists.
+ubuntu@run-64ff71e71496e91bddcd518b-rjdq2:/mnt/CFP_4.6.X$
