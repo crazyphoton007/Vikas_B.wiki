@@ -1,39 +1,25 @@
-ubuntu@run-64ff26c2426945166974f304-ksww7:/mnt/CFP_4.6.X$ git push origin main
-error: src refspec main does not match any.
-error: failed to push some refs to 'https://github.com/bayer-int/CFP_4.6.X.git'
-ubuntu@run-64ff26c2426945166974f304-ksww7:/mnt/CFP_4.6.X$ git push origin master
+ubuntu@run-64ff26c2426945166974f304-ksww7:/mnt/CFP_4.6.X$ git pull origin main
 Username for 'https://github.com': bayer-int
 Password for 'https://bayer-int@github.com':
-Counting objects: 17, done.
-Delta compression using up to 8 threads.
-Compressing objects: 100% (11/11), done.
-Writing objects: 100% (17/17), 1.47 KiB | 1.47 MiB/s, done.
-Total 17 (delta 3), reused 0 (delta 0)
-remote: Resolving deltas: 100% (3/3), done.
-remote:
-remote: Create a pull request for 'master' on GitHub by visiting:
-remote:      https://github.com/bayer-int/CFP_4.6.X/pull/new/master
-remote:
-To https://github.com/bayer-int/CFP_4.6.X.git
- * [new branch]      master -> master
-ubuntu@run-64ff26c2426945166974f304-ksww7:/mnt/CFP_4.6.X$ git branch
-* master
-ubuntu@run-64ff26c2426945166974f304-ksww7:/mnt/CFP_4.6.X$ git checkout main
-error: pathspec 'main' did not match any file(s) known to git.
-ubuntu@run-64ff26c2426945166974f304-ksww7:/mnt/CFP_4.6.X$ git status
-On branch master
+remote: Enumerating objects: 34, done.
+remote: Counting objects: 100% (34/34), done.
+remote: Compressing objects: 100% (22/22), done.
+remote: Total 34 (delta 4), reused 30 (delta 4), pack-reused 0
+Unpacking objects: 100% (34/34), done.
+From https://github.com/bayer-int/CFP_4.6.X
+ * branch            main       -> FETCH_HEAD
+ * [new branch]      main       -> origin/main
+fatal: refusing to merge unrelated histories
+ubuntu@run-64ff26c2426945166974f304-ksww7:/mnt/CFP_4.6.X$ git commit -am "Merged remote main into local main"
+On branch main
 nothing to commit, working tree clean
-ubuntu@run-64ff26c2426945166974f304-ksww7:/mnt/CFP_4.6.X$ git checkout master
-Already on 'master'
-ubuntu@run-64ff26c2426945166974f304-ksww7:/mnt/CFP_4.6.X$ git branch -m master main
 ubuntu@run-64ff26c2426945166974f304-ksww7:/mnt/CFP_4.6.X$ git push -u origin main
 Username for 'https://github.com': bayer-int
 Password for 'https://bayer-int@github.com':
 To https://github.com/bayer-int/CFP_4.6.X.git
- ! [rejected]        main -> main (fetch first)
+ ! [rejected]        main -> main (non-fast-forward)
 error: failed to push some refs to 'https://github.com/bayer-int/CFP_4.6.X.git'
-hint: Updates were rejected because the remote contains work that you do
-hint: not have locally. This is usually caused by another repository pushing
-hint: to the same ref. You may want to first integrate the remote changes
-hint: (e.g., 'git pull ...') before pushing again.
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. Integrate the remote changes (e.g.
+hint: 'git pull ...') before pushing again.
 hint: See the 'Note about fast-forwards' in 'git push --help' for details.
