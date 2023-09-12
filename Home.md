@@ -34,3 +34,27 @@ jobs:
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         AWS_DEFAULT_REGION: 'us-east-1' 
       run: Rscript .github/scripts/deploy.R
+
+
+
+
+
+
+if(!requireNamespace("rsconnect", quietly = TRUE)) {
+  
+  install.packages("rsconnect")
+  
+}
+
+library(rsconnect)
+
+
+rsconnect::connectUser(
+  api_key = Sys.getenv("RSCONNECTAPI")
+)
+
+deployApp(
+  
+  appDir = "/mnt/CFP_4.6.X",
+  appName = "CFP_X_test"
+)
