@@ -11,3 +11,5 @@ deployApp(
     appDir = "/mnt/CFP_4.6.X",
     appName = "CFP_X_test"
 )
+
+https://rsconnect-prod.science-at-scale.io/connect/#/content/listing?filter=min_role:viewer&filter=content_type:all&view_type=compact
