@@ -1,9 +1,18 @@
-Error in `rsconnect::addServer()`:
-! `url` does not appear to be a Posit Connect server.
-Backtrace:
-    ▆
- 1. └─rsconnect::addServer(url = "https://rsconnect-prod.science-at-scale.io/", name = "rsconnect-prod")
- 2.   └─cli::cli_abort("{.arg url} does not appear to be a Posit Connect server.")
- 3.     └─rlang::abort(...)
-Execution halted
-Error: Process completed with exit code 1.
+Create the Script
+In the IDE, create an R script file (File —>  New File —>  R Script) with the below contents and run the entire block. 
+
+---
+title: "Get Content List"
+output: html_notebook
+---
+
+```{r}
+connectServer <- Sys.getenv("CONNECT_SERVER")
+apiKey <- Sys.getenv("CONNECT_API_KEY")
+
+library(httr)
+
+result <- GET(paste0(connectServer, '__api__/v1/content'),
+add_headers(Authorization = paste("Key", apiKey)))
+
+content(result)
