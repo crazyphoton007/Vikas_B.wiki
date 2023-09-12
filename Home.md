@@ -1,15 +1,11 @@
-library(rsconnect)
-
-# Add the server
-rsconnect::addServer(url = "https://connect.my-company.io/__api__", name = "connect.my-company.io")
-
-# Connect using API
-rsconnect::connectApiUser(account = "jeff.keller@my-company.com", server = "connect.my-company.io", apiKey = Sys.getenv("RSCONNECTAPI"))
-
-# Deploy the app
-deployApp(
-    appDir = "/mnt/CFP_4.6.X",
-    appName = "CFP_X_test"
-)
-
-https://rsconnect-prod.science-at-scale.io/connect/#/content/listing?filter=min_role:viewer&filter=content_type:all&view_type=compact
+Run Rscript .github/scripts/deploy.R
+  
+Error in `rsconnect::addServer()`:
+! `url` does not appear to be a Posit Connect server.
+Backtrace:
+    ▆
+ 1. └─rsconnect::addServer(...)
+ 2.   └─cli::cli_abort("{.arg url} does not appear to be a Posit Connect server.")
+ 3.     └─rlang::abort(...)
+Execution halted
+Error: Process completed with exit code 1.
