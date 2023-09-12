@@ -1,25 +1,28 @@
-library(httr)
+name: Deploy R App
 
-# Get environment variables
-connectServer <- Sys.getenv("CONNECT_SERVER")
-apiKey <- Sys.getenv("CONNECT_API_KEY")
+on:
+  push:
+    branches:
+      - main # or whichever branch you want this action to run on
 
-# Ensure they are not empty
-if (connectServer == "" || apiKey == "") {
-  stop("API key or server URL is missing!")
-}
+jobs:
+  deploy_job:
+    runs-on: ubuntu-latest
 
-# Make the API request
-result <- GET(
-  url = paste0(connectServer, '__api__/v1/content'),
-  add_headers(Authorization = paste("Key", apiKey))
-)
+    env:
+      CONNECT_API_KEY: ${{ secrets.CONNECT_API_KEY }}
+      CONNECT_SERVER: ${{ secrets.CONNECT_SERVER }}
 
-# Check the response
-if (http_status(result)$category == "Success") {
-  print(content(result))
-} else {
-  print(http_status(result)$message)
-  print(content(result, "text")) # print the result as text for debugging
-  stop("Failed to retrieve content!")
-}
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Set up R environment
+      uses: r-lib/actions/setup-r@v1
+
+    - name: Install dependencies
+      run: |
+        install.packages("httr")
+
+    - name: Run deploy.R
+      run: Rscript .github/scripts/deploy.R
