@@ -1,19 +1,30 @@
-0s
-Run Rscript .github/scripts/deploy.R
-Loading required package: httr
-Deployment succeeded.
-0s
-Post job cleanup.
-/usr/bin/git version
-git version [2](https://github.com/bayer-int/CFP_4.6.X/actions/runs/6162130451/job/16722930142#step:14:2).42.0
-Temporarily overriding HOME='/home/runner/work/_temp/d6f9[3](https://github.com/bayer-int/CFP_4.6.X/actions/runs/6162130451/job/16722930142#step:14:3)fe8-7deb-[4](https://github.com/bayer-int/CFP_4.6.X/actions/runs/6162130451/job/16722930142#step:14:4)09d-9fec-4[5](https://github.com/bayer-int/CFP_4.6.X/actions/runs/6162130451/job/16722930142#step:14:5)ddb9de7dc0' before making global git config changes
-Adding repository directory to the temporary git global config as a safe directory
-/usr/bin/git config --global --add safe.directory /home/runner/work/CFP_4.[6](https://github.com/bayer-int/CFP_4.6.X/actions/runs/6162130451/job/16722930142#step:14:6).X/CFP_4.6.X
-/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-http.https://github.com/.extraheader
-/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-0s
-Cleaning up orphan processes
+# Install the httr package if not already installed
+if (!require(httr)) {
+  install.packages("httr", dependencies = TRUE)
+}
+###
+library(httr)
+
+# Constants
+BASE_URL <- "https://rsconnect-prod.science-at-scale.io/__api__/v1"
+API_KEY <- Sys.getenv("RSCONNECTAPI") # Adjusted the environment variable name
+HEADERS <- add_headers(Authorization = paste("Key", API_KEY))
+
+# Hypothetical authentication (Refer to API documentation for precise endpoint and method)
+# auth_response <- POST(paste0(BASE_URL, "/authenticate"), HEADERS, body = list(api_key = API_KEY))
+# Stop script if authentication fails
+# stopifnot(http_status(auth_response)$category == "Success")
+
+# Deployment (The actual endpoint and method would depend on Posit Connect's documentation)
+deploy_response <- POST(paste0(BASE_URL, "/deploy"), HEADERS, body = list(
+  # Parameters would depend on the Posit Connect API requirements
+  app_dir = "/mnt/CFP_4.6.X",
+  app_name = "CFP_X_test"
+))
+
+# Check deployment response
+if (http_status(deploy_response)$category != "Success") {
+  stop("Deployment failed: ", content(deploy_response, "text"))
+} else {
+  cat("Deployment succeeded.\n")
+}
