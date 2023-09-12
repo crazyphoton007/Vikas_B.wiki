@@ -1,10 +1,13 @@
-library(httr)
+library(rsconnect)
 
-connectServer <- Sys.getenv("CONNECT_SERVER")
-connectAPIKey <- Sys.getenv("CONNECT_API_KEY")
+# Add the server
+rsconnect::addServer(url = "https://connect.my-company.io/__api__", name = "connect.my-company.io")
 
-resp <- httr::GET(connectServer, 
-    path = "/content/24/mean", 
-    query = list(samples = 5),
-    add_headers(Authorization = paste0("Key ", connectAPIKey)))
-result <- httr::content(resp, as = "parsed")
+# Connect using API
+rsconnect::connectApiUser(account = "jeff.keller@my-company.com", server = "connect.my-company.io", apiKey = Sys.getenv("RSCONNECTAPI"))
+
+# Deploy the app
+deployApp(
+    appDir = "/mnt/CFP_4.6.X",
+    appName = "CFP_X_test"
+)
