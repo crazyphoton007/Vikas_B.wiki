@@ -30,6 +30,7 @@ jobs:
     - name: Deploy to rsconnect
       env:
         CONNECT_API_KEY: ${{ secrets.CONNECT_API_KEY }}
+        CONNECT_SERVER: ${{ secrets.CONNECT_SERVER }} # Add this line
         AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
         AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         AWS_DEFAULT_REGION: 'us-east-1' 
