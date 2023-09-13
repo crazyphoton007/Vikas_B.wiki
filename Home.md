@@ -1,47 +1,12 @@
-name: deploy-to-connect
-
-on:
-  push:
-    branches:
-      - main
-
-jobs:
-  deploy-to-connect:
-    runs-on: ubuntu-latest
-    env:
-      APP_NAME: "CFP_X_test"
-      APP_DIR: "/mnt/CFP_4.6.X"
-      EMAIL_ID: "vikasdeep.shukla.ext@bayer.com"
-      CONNECT_SERVER: ${{ secrets.CONNECT_SERVER }}
-      CONNECT_API_KEY: ${{ secrets.CONNECT_API_KEY }}
-      AWS_ACCESS_KEY: ${{ secrets.AWS_ACCESS_KEY }}
-      AWS_SECRET_KEY: ${{ secrets.AWS_SECRET_KEY }}
-      AWS_DEFAULT_REGION: ${{ secrets.AWS_DEFAULT_REGION }}
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v2
-
-      - name: Set up R
-        uses: r-lib/actions/setup-r@v2
-
-      - name: Install system dependencies
-        run: sudo apt-get install -y libcurl4-openssl-dev
-
-      - name: Install dependencies
-        run: |
-          Rscript -e "install.packages('remotes', dependencies = NA)"
-          Rscript -e "remotes::install_deps(dependencies = NA)"
-
-      - name: Install additional R packages
-        run: |
-          Rscript -e "install.packages(c('rsconnect', 'ellipsis', 'httr', 'here', 'tidyverse', 'rlang', 'stringr', 'dplyr', 'tidyr', 'data.table', 'reactable', 'aws.s3', 'shiny', 'DT'), dependencies = NA)"
-
-      - name: Generate manifest.json
-        run: |
-          rsconnect::writeManifest(appDir = "${{ env.APP_DIR }}")
-        shell: Rscript {0}
-
-      - name: Deploy to RStudio Connect
-        run: |
-          source('deploy.R')
-        shell: Rscript {0}
+Error in `rsconnect::writeManifest()`:
+! No content to deploy.
+✖ `appDir` is empty.
+Backtrace:
+    ▆
+ 1. └─rsconnect::writeManifest(appDir = "/mnt/CFP_4.6.X")
+ 2.   └─rsconnect::listDeploymentFiles(appDir, appFiles = appFiles, appFileManifest = appFileManifest)
+ 3.     └─rsconnect (local) no_content("{.arg appDir} is empty.")
+ 4.       └─cli::cli_abort(c("No content to deploy.", x = message), call = error_call)
+ 5.         └─rlang::abort(...)
+Execution halted
+Error: Process completed with exit code 1.
