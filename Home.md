@@ -1,12 +1,12 @@
-Error in `rsconnect::writeManifest()`:
-! No content to deploy.
-✖ `appDir` is empty.
-Backtrace:
-    ▆
- 1. └─rsconnect::writeManifest(appDir = "/mnt/CFP_4.6.X")
- 2.   └─rsconnect::listDeploymentFiles(appDir, appFiles = appFiles, appFileManifest = appFileManifest)
- 3.     └─rsconnect (local) no_content("{.arg appDir} is empty.")
- 4.       └─cli::cli_abort(c("No content to deploy.", x = message), call = error_call)
- 5.         └─rlang::abort(...)
+Run rsconnect::writeManifest(appDir = ".")
+ℹ Capturing R dependencies with renv
+The following required packages are not installed:
+- bigrquery
+- RCurl
+- tidyverse
+Packages must first be installed before renv can snapshot them.
+- Operation canceled.
+Use `renv::dependencies()` to see where this package is used in your project.
+
 Execution halted
 Error: Process completed with exit code 1.
