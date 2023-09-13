@@ -7,8 +7,19 @@ API_KEY <- Sys.getenv("CONNECT_API_KEY")
 EMAIL_ID <- "vikasdeep.shukla.ext@bayer.com"
 HEADERS <- add_headers(Authorization = paste("Key", API_KEY))
 
+# Print the constructed URL (for debugging)
+cat("Deployment URL:", paste0(BASE_URL, "/deploy"), "\n")
+
 # Deploy to Rsconnect
 deploy_response <- POST(paste0(BASE_URL, "/deploy"), HEADERS, body = list(
+  app_dir = Sys.getenv("APP_DIR"),
+  app_name = Sys.getenv("APP_NAME"),
+  email = EMAIL_ID
+))
+
+# Print request details (excluding sensitive data for security)
+cat("Request Details:\n")
+print(list(
   app_dir = Sys.getenv("APP_DIR"),
   app_name = Sys.getenv("APP_NAME"),
   email = EMAIL_ID
