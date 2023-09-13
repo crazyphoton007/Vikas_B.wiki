@@ -8,7 +8,7 @@ name: deploy-to-connect
 
 jobs:
   deploy-to-connect:
-    runs-on: macOS-latest
+    runs-on: ubuntu-latest
     env:
       APP_NAME: "CFP_X_test"
       APP_DIR: "/mnt/CFP_4.6.X"
