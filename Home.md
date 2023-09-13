@@ -1,55 +1,25 @@
-on:
-  push:
-    branches:
-      - main
-      - master
+library(httr)
+library(rsconnect)
 
-name: deploy-to-connect
+# Environment Variables
+BASE_URL <- Sys.getenv("RSCONNECT_URL")
+API_KEY <- Sys.getenv("RSCONNECT_APIKEY")
+EMAIL_ID <- "vikasdeep.shukla.ext@bayer.com"
+HEADERS <- add_headers(Authorization = paste("Key", API_KEY))
 
-jobs:
-  deploy-to-connect:
-    runs-on: ubuntu-latest
-    env:
-      APP_NAME: "CFP_X_test"
-      APP_DIR: "/mnt/CFP_4.6.X"
-      EMAIL_ID: "vikasdeep.shukla.ext@bayer.com"
-      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
-      RSCONNECT_URL: ${{ secrets.RSCONNECT_URL }}
-      RSCONNECT_APIKEY: ${{ secrets.RSCONNECT_APIKEY }}
-      AWS_ACCESS_KEY: ${{ secrets.AWS_ACCESS_KEY }}
-      AWS_SECRET_KEY: ${{ secrets.AWS_SECRET_KEY }}
-    steps:
-      - uses: actions/checkout@v2
+# Deploy to Rsconnect
+deploy_response <- POST(paste0(BASE_URL, "/deploy"), HEADERS, body = list(
+  app_dir = Sys.getenv("APP_DIR"),
+  app_name = Sys.getenv("APP_NAME"),
+  email = EMAIL_ID
+))
 
-      - uses: r-lib/actions/setup-r@master
-
-      - name: Install renv
-        run: |
-          install.packages("renv")
-        shell: Rscript {0}
-
-      - name: Restore environment
-        run: |
-          renv::consent(TRUE)
-          renv::restore()
-        shell: Rscript {0}
-
-      - name: Install shinytest dependencies
-        run: |
-          shinytest::installDependencies()
-        shell: Rscript {0}
-
-      - name: Run shinytest tests
-        run: |
-          shinytest::testApp("${{ env.APP_DIR }}")
-        shell: Rscript {0}
-
-      - name: Generate manifest.json
-        run: |
-          rsconnect::writeManifest(appDir = "${{ env.APP_DIR }}")
-        shell: Rscript {0}
-
-      - name: Deploy to RStudio Connect
-        run: |
-          source('deploy.R')
-        shell: Rscript {0}
+# Check deployment response
+if (http_status(deploy_response)$category != "Success") {
+  cat("Status Code:", http_status(deploy_response)$status, "\n")
+  stop("Deployment failed: ", content(deploy_response, "text"))
+} else {
+  cat("Deployment succeeded.\n")
+  # Print the full response for inspection
+  print(content(deploy_response))
+}
