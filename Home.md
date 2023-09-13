@@ -1,21 +1,35 @@
-From R[#](https://rsconnect-prod.science-at-scale.io/__docs__/user/connecting-r/#from-r)
-The RStudio IDE provides a push-button publishing experience for some content types. See the [Connecting - RStudio IDE](https://rsconnect-prod.science-at-scale.io/__docs__/user/connecting/) chapter for details.
+library(httr)
+library(rsconnect)
 
-If you need to publish a type of content that doesn't support push-button publishing or if you want to publish from R code or the R console, follow these instructions to get started.
+# Environment Variables
+BASE_URL <- Sys.getenv("CONNECT_SERVER")
+API_KEY <- Sys.getenv("CONNECT_API_KEY")
+EMAIL_ID <- "vikasdeep.shukla.ext@bayer.com"
+HEADERS <- add_headers(Authorization = paste("Key", API_KEY))
 
-You will need the following information to connect your account:
+# Print the constructed URL (for debugging)
+cat("Deployment URL:", paste0(BASE_URL, "/deploy"), "\n")
 
-The Posit Connect server URL
-Your username on the Connect server
-An API Key from the Connect server. See the [API Keys](https://rsconnect-prod.science-at-scale.io/__docs__/user/api-keys/) chapter.
-First, install the rsconnect R package:
+# Deploy to Rsconnect
+deploy_response <- POST(paste0(BASE_URL, "/deploy"), HEADERS, body = list(
+  app_dir = Sys.getenv("APP_DIR"),
+  app_name = Sys.getenv("APP_NAME"),
+  email = EMAIL_ID
+))
 
+# Print request details (excluding sensitive data for security)
+cat("Request Details:\n")
+print(list(
+  app_dir = Sys.getenv("APP_DIR"),
+  app_name = Sys.getenv("APP_NAME"),
+  email = EMAIL_ID
+))
 
-install.packages("rsconnect")
-Then use the rsconnect::connectApiUser() function to configure your account information:
-
-
-rsconnect::connectApiUser(
-    server="connect.mydomain.com",
-    account="myusername",
-    apiKey="micOXRF89vCQgEr1DovGQMyhmsASz1sf")
+# Check deployment response
+if (http_status(deploy_response)$category != "Success") {
+  cat("Status Code:", http_status(deploy_response)$status, "\n")
+  stop("Deployment failed: ", content(deploy_response, "text"))
+} else {
+  cat("Deployment succeeded.\n")
+  # Print the full response for inspection
+  print(content(deploy_response))
