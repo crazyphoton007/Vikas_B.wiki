@@ -1,25 +1,42 @@
-library(httr)
-library(rsconnect)
+Run renv::consent(TRUE)
+  
 
-# Environment Variables
-BASE_URL <- Sys.getenv("RSCONNECT_URL")
-API_KEY <- Sys.getenv("RSCONNECT_APIKEY")
-EMAIL_ID <- "vikasdeep.shukla.ext@bayer.com"
-HEADERS <- add_headers(Authorization = paste("Key", API_KEY))
+renv: Project Environments for R
 
-# Deploy to Rsconnect
-deploy_response <- POST(paste0(BASE_URL, "/deploy"), HEADERS, body = list(
-  app_dir = Sys.getenv("APP_DIR"),
-  app_name = Sys.getenv("APP_NAME"),
-  email = EMAIL_ID
-))
+Welcome to renv! It looks like this is your first time using renv.
+This is a one-time message, briefly describing some of renv's functionality.
 
-# Check deployment response
-if (http_status(deploy_response)$category != "Success") {
-  cat("Status Code:", http_status(deploy_response)$status, "\n")
-  stop("Deployment failed: ", content(deploy_response, "text"))
-} else {
-  cat("Deployment succeeded.\n")
-  # Print the full response for inspection
-  print(content(deploy_response))
-}
+renv will write to files within the active project folder, including:
+
+  - A folder 'renv' in the project directory, and
+  - A lockfile called 'renv.lock' in the project directory.
+
+In particular, projects using renv will normally use a private, per-project
+R library, in which new packages will be installed. This project library is
+isolated from other R libraries on your system.
+
+In addition, renv will update files within your project directory, including:
+
+  - .gitignore
+  - .Rbuildignore
+  - .Rprofile
+
+Finally, renv maintains a local cache of data on the filesystem, located at:
+
+  - "~/.cache/R/renv"
+
+This path can be customized: please see the documentation in `?renv::paths`.
+
+Please read the introduction vignette with `vignette("renv")` for more information.
+You can browse the package documentation online at [https://rstudio.github.io/renv/.](https://rstudio.github.io/renv/)
+- "~/.cache/R/renv" has been created.
+Error: Error: This project does not contain a lockfile.
+Have you called `snapshot()` yet?
+Execution halted
+Traceback (most recent calls last):
+5: renv::restore()
+4: lockfile %||% renv_lockfile_load(project = project, strict = TRUE)
+3: renv_lockfile_load(project = project, strict = TRUE)
+2: abort(c("This project does not contain a lockfile.", i = "Have you called `snapshot()` yet?"))
+1: stop(fallback)
+Error: Process completed with exit code 1.
