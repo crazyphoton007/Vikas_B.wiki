@@ -1,24 +1,17 @@
-library(rsconnect)
-
-# Get environment variables
-connectServer <- Sys.getenv("CONNECT_SERVER")
-apiKey <- Sys.getenv("CONNECT_API_KEY")
-
-# Ensure they are not empty
-if (connectServer == "" || apiKey == "") {
-  stop("API key or server URL is missing!")
-}
-
-# Set Server Information
-rsconnect::setConnectInfo(
-  host = connectServer,
-  apiKey = apiKey,
-  protocol = "https"
-)
-
-# Deploy the application
-rsconnect::deployApp(
-  appDir = ".", 
-  appName = "YourAppNameHere", # Replace with your desired app name
-  account = "YourAccountNameHere" # Replace with your RStudio Connect account name
-)
+Run Rscript .github/scripts/deploy.R
+  Rscript .github/scripts/deploy.R
+  shell: /usr/bin/bash -e {0}
+  env:
+    R_LIBS_USER: /home/runner/work/_temp/Library
+    TZ: UTC
+    _R_CHECK_SYSTEM_CLOCK_: FALSE
+    NOT_CRAN: true
+    CONNECT_API_KEY: ***
+    CONNECT_SERVER: ***
+    AWS_ACCESS_KEY_ID: ***
+    AWS_SECRET_ACCESS_KEY: ***
+    AWS_DEFAULT_REGION: us-east-1
+  
+Error: Error: 'setConnectInfo' is not an exported object from 'namespace:rsconnect'
+Execution halted
+Error: Process completed with exit code 1.
