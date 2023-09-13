@@ -1,36 +1,30 @@
-library(httr)
-library(rsconnect)
+Run Rscript .github/scripts/deploy.R
+Deployment URL: ***deploy 
+Request Details:
+$app_dir
+[1] "."
 
-# Environment Variables
-BASE_URL <- Sys.getenv("CONNECT_SERVER")
-API_KEY <- Sys.getenv("CONNECT_API_KEY")
-EMAIL_ID <- "vikasdeep.shukla.ext@bayer.com"
-HEADERS <- add_headers(Authorization = paste("Key", API_KEY))
+$app_name
+[1] "CFP_X_test"
 
-# Print the constructed URL (for debugging)
-cat("Deployment URL:", paste0(BASE_URL, "/deploy"), "\n")
+$email
+[1] "vikasdeep.shukla.ext@bayer.com"
 
-# Deploy to Rsconnect
-deploy_response <- POST(paste0(BASE_URL, "/deploy"), HEADERS, body = list(
-  app_dir = Sys.getenv("APP_DIR"),
-  app_name = Sys.getenv("APP_NAME"),
-  email = EMAIL_ID
-))
-
-# Print request details (excluding sensitive data for security)
-cat("Request Details:\n")
-print(list(
-  app_dir = Sys.getenv("APP_DIR"),
-  app_name = Sys.getenv("APP_NAME"),
-  email = EMAIL_ID
-))
-
-# Check deployment response
-if (http_status(deploy_response)$category != "Success") {
-  cat("Status Code:", http_status(deploy_response)$status, "\n")
-  stop("Deployment failed: ", content(deploy_response, "text"))
-} else {
-  cat("Deployment succeeded.\n")
-  # Print the full response for inspection
-  print(content(deploy_response))
-}
+Deployment succeeded.
+{html_document}
+<html dir="ltr" class="" lang="en">
+[1] <head>\n<title>Sign in to your account</title>\n<meta http-equiv="Content ...
+[2] <body data-bind="defineGlobals: ServerData, bodyCssClass" class="cb" styl ...
+0s
+Post job cleanup.
+/usr/bin/git version
+git version 2.42.0
+Temporarily overriding HOME='/home/runner/work/_temp/a531a65e-8[28](https://github.com/bayer-int/CFP_4.6.X/actions/runs/6169004869/job/16742458785#step:6:29)2-4f[1](https://github.com/bayer-int/CFP_4.6.X/actions/runs/6169004869/job/16742458785#step:12:1)4-ac1[2](https://github.com/bayer-int/CFP_4.6.X/actions/runs/6169004869/job/16742458785#step:12:2)-02eb[4](https://github.com/bayer-int/CFP_4.6.X/actions/runs/6169004869/job/16742458785#step:12:4)8f[5](https://github.com/bayer-int/CFP_4.6.X/actions/runs/6169004869/job/16742458785#step:12:5)2d5e' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+/usr/bin/git config --global --add safe.directory /home/runner/work/CFP_4.[6](https://github.com/bayer-int/CFP_4.6.X/actions/runs/6169004869/job/16742458785#step:12:6).X/CFP_4.6.X
+/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+http.https://github.com/.extraheader
+/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
