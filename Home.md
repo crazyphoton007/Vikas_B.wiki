@@ -33,4 +33,4 @@ jobs:
 
       - name: Deploy to RStudio Connect
         run: |
-          Rscript -e "source('deploy.R')"
+          Rscript /mnt/CFP_4.6.X/.github/scripts/deploy.R
