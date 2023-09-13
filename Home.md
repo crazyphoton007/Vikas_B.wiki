@@ -10,11 +10,14 @@ jobs:
   deploy-to-connect:
     runs-on: macOS-latest
     env:
-      APP_NAME: "GitHub_Actions_Deployment"
-      APP_DIR: "app"
+      APP_NAME: "CFP_X_test"
+      APP_DIR: "/mnt/CFP_4.6.X"
+      EMAIL_ID: "vikasdeep.shukla.ext@bayer.com"
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       RSCONNECT_URL: ${{ secrets.RSCONNECT_URL }}
       RSCONNECT_APIKEY: ${{ secrets.RSCONNECT_APIKEY }}
+      AWS_ACCESS_KEY: ${{ secrets.AWS_ACCESS_KEY }}
+      AWS_SECRET_KEY: ${{ secrets.AWS_SECRET_KEY }}
     steps:
       - uses: actions/checkout@v2
 
@@ -40,18 +43,13 @@ jobs:
         run: |
           shinytest::testApp("${{ env.APP_DIR }}")
         shell: Rscript {0}
-      
+
       - name: Generate manifest.json
         run: |
           rsconnect::writeManifest(appDir = "${{ env.APP_DIR }}")
         shell: Rscript {0}
 
       - name: Deploy to RStudio Connect
-        uses: rstudio/actions/connect-publish@main
-        with:
-          url: https://${{ env.RSCONNECT_APIKEY }}@${{ env.RSCONNECT_URL }}
-          access-type: logged_in
-          show-logs: true
-          force: true
-          dir: ${{ env.APP_DIR }}
-          require-vanity-path: true
+        run: |
+          source('deploy.R')
+        shell: Rscript {0}
