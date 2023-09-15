@@ -1,6 +1,9 @@
 `mkdir ~/.ssh`
 `chmod 700 ~/.ssh`
 
+`ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`
+
+
 
 The commands you provided are related to setting up a secure environment for SSH keys. Here's what each command does:
 
