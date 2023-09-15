@@ -52,4 +52,17 @@ Others have no permissions (---).
 In simpler terms, only the owner of the file or directory can read, write, and execute (or enter, in the case of a directory), while everyone else (group members and others) has no permissions at all.
 
 
+`eval "$(ssh-agent -s)"`
+`ssh-add ~/.ssh/id_rsa`
+
+`cat ~/.ssh/id_rsa.pub`
+
+`git remote set-url origin git@github.com:USERNAME/REPOSITORY.git`
+
+`ssh -T git@github.com`
+
+
+
+
+
 
