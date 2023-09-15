@@ -65,6 +65,12 @@ In simpler terms, only the owner of the file or directory can read, write, and e
 `ssh -T git@github.com`
 
 
+How to copy all files from folder to different folder through CMD?
+cp /path/to/source/*.txt /path/to/destination/
+
+cp /path/to/source/{file1.txt,file2.txt,*.jpg} /path/to/destination/
+
+
 
 
 
